@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مؤقت بومودورو</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>مؤقت بومودورو</h1>
+<p id="mode" class="mode">وقت التركيز</p>
+<div id="time" class="time">25:00</div>
+<div class="bar"><i id="fill"></i></div>
+<div class="row">
+<button id="toggle">ابدأ</button>
+<button id="reset" class="ghost">إعادة</button>
+<button id="skip" class="ghost">تخطي</button>
+</div>
+<div class="row small">
+<label>تركيز <input id="focus-min" type="number" min="1" max="120" value="25"> دقيقة</label>
+<label>راحة <input id="break-min" type="number" min="1" max="60" value="5"> دقيقة</label>
+</div>
+<p class="stats">جلسات مكتملة النهارده: <b id="sessions">0</b></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
