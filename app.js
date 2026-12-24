@@ -13,8 +13,11 @@ function draw(){
 function setMode(m){
   mode=m; total=left=(m==='focus'?+$('focus-min').value:+$('break-min').value)*60; draw();
 }
+let audioCtx=null; // one shared context; browsers cap how many can exist
 function beep(){
-  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const ctx=audioCtx;
+  if(ctx.state==='suspended')ctx.resume();
   const o=ctx.createOscillator(),g=ctx.createGain();
   o.connect(g);g.connect(ctx.destination);o.frequency.value=880;
   g.gain.setValueAtTime(.15,ctx.currentTime);o.start();o.stop(ctx.currentTime+.6);
